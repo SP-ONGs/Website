@@ -1,5 +1,4 @@
 // --> Variables <-- //
-
 const STORAGE_KEY = "spongs_accessibility"
 const THEMES = ["light", "dark"]
 const COLOR_MODES = ["none", "protanopia", "deuteranopia"]
@@ -39,5 +38,5 @@ export function applyAccessibility(settings) {
     const root = document.documentElement
 
     root.dataset.theme = settings.theme
-    root.dataset.colorMode = settings.colorMode
+    root.dataset.colorMode = "none" // daltonismo desativado
 }
