@@ -1,0 +1,138 @@
+/* --> Modo escuro <-- */
+/* inverte a página toda; fotos e logos são invertidos de novo para voltarem ao normal */
+html[data-theme="dark"] {
+    background: #fff;
+    filter: invert(1) hue-rotate(180deg);
+}
+html[data-theme="dark"] img[src*="FATEC_"],
+html[data-theme="dark"] img[src*="CPS_Icon"],
+html[data-theme="dark"] img[src*="spongs_welcome"],
+html[data-theme="dark"] img[class*="close_button"],
+html[data-theme="dark"] img[src*="FullStarIcon"],
+html[data-theme="dark"] img[src*="HalfStarIcon"],
+html[data-theme="dark"] [class*="percent_yellow_bar"],
+html[data-theme="dark"] [class*="comment_stars"],
+html[data-theme="dark"] img[src*="cloudinary"],
+html[data-theme="dark"] [class*="ongCard_photo"] img,
+html[data-theme="dark"] [class*="ONG_photo"],
+html[data-theme="dark"] [class*="photo_preview"],
+html[data-theme="dark"] .leaflet-container {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* logos com fundo transparente ganham um fundo branco */
+html[data-theme="dark"] img[src*="FATEC_"],
+html[data-theme="dark"] img[src*="CPS_Icon"],
+html[data-theme="dark"] img[src*="cloudinary"],
+html[data-theme="dark"] [class*="ongCard_photo"] img,
+html[data-theme="dark"] [class*="ONG_photo"],
+html[data-theme="dark"] [class*="photo_preview"] {
+    background: #fff;
+    border-radius: 4px;
+}
+
+/* fundo escurecido atrás dos modais */
+html[data-theme="dark"] .focus_BG {
+    background: rgba(255, 255, 255, .2);
+}
+
+/* --> Daltonismo <-- */
+html[data-color-mode="protanopia"] {
+    filter: url(#spongs_filter_protanopia);
+}
+
+html[data-color-mode="deuteranopia"] {
+    filter: url(#spongs_filter_deuteranopia);
+}
+
+html[data-theme="dark"][data-color-mode="protanopia"] {
+    filter: invert(1) hue-rotate(180deg) url(#spongs_filter_protanopia);
+}
+
+html[data-theme="dark"][data-color-mode="deuteranopia"] {
+    filter: invert(1) hue-rotate(180deg) url(#spongs_filter_deuteranopia);
+}
+
+/* --> Menu de acessibilidade <-- */
+.accessibility_button {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 100000;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid black;
+    border-radius: 50%;
+    background: #007DBC;
+
+    cursor: pointer;
+}
+
+.accessibility_button svg {
+    width: 26px;
+    height: 26px;
+    fill: white;
+}
+
+.accessibility_button:focus-visible,
+.accessibility_panel button:focus-visible {
+    outline: 3px solid #FFC65C;
+    outline-offset: 2px;
+}
+
+.accessibility_panel {
+    position: fixed;
+    left: 16px;
+    bottom: 76px;
+    z-index: 100000;
+    width: 230px;
+    padding: 14px 16px 16px;
+    background: white;
+    border: 3px solid black;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    color: black;
+}
+
+.accessibility_panel h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-style: italic;
+}
+
+.accessibility_panel h3 {
+    margin: 12px 0 6px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+    text-transform: uppercase;
+}
+
+.accessibility_panel .accessibility_options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.accessibility_panel button.accessibility_option {
+    padding: 5px 14px;
+    border: 1px solid #555;
+    border-radius: 16px;
+    background: #efefef;
+    color: black;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.accessibility_panel button.accessibility_option[aria-pressed="true"] {
+    border-color: black;
+    background: black;
+    color: white;
+    font-weight: bold;
+}
