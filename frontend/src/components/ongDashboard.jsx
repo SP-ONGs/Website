@@ -1,4 +1,4 @@
-// --> Variables <-- //
+// --> Variables -- //
 
 // React
 import { useState, useEffect } from "react"
@@ -19,6 +19,7 @@ import { updateOngData, deleteOngData } from "../controllers/ongController.js"
 // Components
 import { SocialMediaOptions, SocialMediaInputModal } from "./addSocialMedia.jsx"
 import OngCardComponent from "./ongCard.jsx"
+import UpdateAccessModal from "./updateAccessModal.jsx"
 
 // CSS
 import "../styles/social-media.css"
@@ -46,7 +47,7 @@ let inDeleteLoading = false
 
 
 
-// --> Functions <-- //
+// --> Functions -- //
 
 // Functions 1: Dashboard component //
 export default function OngDashboardComponent({ setCurrentModal }) {
@@ -59,6 +60,7 @@ export default function OngDashboardComponent({ setCurrentModal }) {
 	const [currentMediaModal, setMediaModal] = useState(null)
 	const [currentEditingMedia, setEditingMedia] = useState(null)
 	const [ongData, setOngData] = useState(ongDataReference)
+	const [showAccessModal, setShowAccessModal] = useState(false)
 
 	const [imageFile, setImageFile] = useState(undefined)
 
@@ -100,7 +102,11 @@ export default function OngDashboardComponent({ setCurrentModal }) {
 						<OngInformationContainer ongData={ongData} setOngData={setOngData} />
 						<OngSocialMediaContainer ongData={ongData} setOngData={setOngData} setMediaModal={setMediaModal} setEditingMedia={setEditingMedia} />
 						<OngTagsComponent ongData={ongData} setOngData={setOngData} />
-						<DeleteButtonComponent ongData={ongData} setCurrentModal={setCurrentModal} />
+						<DeleteButtonComponent
+							ongData={ongData}
+							setCurrentModal={setCurrentModal}
+							onOpenAccessModal={() => setShowAccessModal(true)}
+						/>
 					</div>
 
 					<div className={ongDashboardStyle.divider_bar}></div>
@@ -127,6 +133,10 @@ export default function OngDashboardComponent({ setCurrentModal }) {
 					defaultText={getSocialMediaDescription(currentEditingMedia)}
 					isDashboardEditing={true}
 				/>
+			)}
+
+			{showAccessModal && (
+				<UpdateAccessModal onClose={() => setShowAccessModal(false)} />
 			)}
 		</>
 	)
@@ -659,17 +669,25 @@ function TagContainer({ tagName, description, image, isSelected, ongData, setOng
 
 
 // Functions 7: Delete ONG //
-function DeleteButtonComponent({ ongData, setCurrentModal }) {
+function DeleteButtonComponent({ ongData, setCurrentModal, onOpenAccessModal }) {
 	function onDeleteClick() {
 		onDeleteOng(ongData, setCurrentModal)
 	}
 
 	return (
-		<button
-			id="ongDashboard_delete_button"
-			className={ongDashboardStyle.delete_button}
-			onClick={onDeleteClick}
-		>Excluir ONG</button>
+		<div className={ongDashboardStyle.action_buttons_container}>
+			<button
+				type="button"
+				className={ongDashboardStyle.access_button}
+				onClick={onOpenAccessModal}
+			>Atualizar acesso</button>
+
+			<button
+				id="ongDashboard_delete_button"
+				className={ongDashboardStyle.delete_button}
+				onClick={onDeleteClick}
+			>Excluir ONG</button>
+		</div>
 	)
 }
 

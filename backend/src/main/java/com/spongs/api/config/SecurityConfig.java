@@ -60,16 +60,21 @@ public class SecurityConfig {
 						.sessionFixation(fixation -> fixation.changeSessionId()))
 				.formLogin(form -> form.disable()).httpBasic(basic -> basic.disable())
 				.authorizeHttpRequests(auth -> auth
-						// Spring's internal error page (shows the real error instead of 403)
+
 						.requestMatchers("/error").permitAll()
 
-						// Public authentication
-						.requestMatchers("/api/auth/csrf", "/api/auth/login").permitAll()
+						// Public authentication (login + reset de senha)
+						.requestMatchers(
+								"/api/auth/csrf",
+								"/api/auth/login",
+								"/api/auth/forgot-password",
+								"/api/auth/reset-password")
+						.permitAll()
 
 						// Public ONG registration
 						.requestMatchers(HttpMethod.POST, "/api/ongs").permitAll()
 
-						// Public ONG reviews (anyone can rate and comment)
+						// Public ONG reviews
 						.requestMatchers(HttpMethod.POST, "/api/ongs/*/reviews").permitAll()
 
 						// Public ONG catalogue
@@ -93,15 +98,14 @@ public class SecurityConfig {
 	@Bean
 	public CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration configuration = new CorsConfiguration();
-
-		configuration.setAllowedOrigins(allowedOrigins);
+		configuration.setAllowedOriginPatterns(allowedOrigins);
 		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-		configuration.setAllowedHeaders(List.of("Content-Type", "X-CSRF-TOKEN"));
+		configuration.setAllowedHeaders(List.of("Content-Type", "X-CSRF-TOKEN", "X-XSRF-TOKEN"));
 		configuration.setAllowCredentials(true);
+		configuration.setMaxAge(3600L);
 
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 		source.registerCorsConfiguration("/**", configuration);
-
 		return source;
 	}
 }

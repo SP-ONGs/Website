@@ -726,3 +726,78 @@
 .error_outline {
 	outline: 2px solid #E32424;
 }
+
+/* Container dos botões (Atualizar acesso + Excluir ONG) */
+.action_buttons_container {
+	width: 100%;
+	height: 45px;
+
+	position: absolute;
+	left: 0;
+	bottom: 0;
+
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+/* Botão "Atualizar acesso" */
+.access_button {
+	flex: 1;
+	height: 100%;
+
+	font-size: 18px;
+	font-weight: 500;
+	color: #007DBC;
+
+	background: #fff;
+	border: 2px solid #007DBC;
+	border-radius: 10px;
+
+	cursor: pointer;
+
+	transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.access_button:hover {
+	background: #007DBC;
+	color: #fff;
+	transform: scale(1.0125);
+}
+
+/* O delete_button agora divide o espaço com o access_button */
+.delete_button {
+	flex: 1;
+	width: auto;
+	height: 100%;
+
+	font-size: 18px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, .9);
+
+	background: #FF5B5E;
+	border-radius: 10px;
+	border: none;
+
+	position: static;
+	left: auto;
+	bottom: auto;
+
+	cursor: pointer;
+
+	transition: transform 0.2s ease;
+}
+
+.delete_button:hover {
+	transform: scale(1.0125);
+}
+
+.delete_button_disabled {
+	background: rgb(255, 91, 94, .6);
+	color: rgba(255, 255, 255, .6);
+	cursor: default;
+}
+
+.delete_button_disabled:hover {
+	transform: scale(1);
+}

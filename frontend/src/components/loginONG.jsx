@@ -1,10 +1,11 @@
-// --> Variables <-- //
+// --> Variables -- //
 
 // React
 import { useState } from "react"
 
 // API
 import { login, logout } from "../api/session"
+import { forgotPassword } from "../controllers/authController.js"
 import { getMyOng } from "../api/ongOwner.js"
 
 // Controllers
@@ -26,7 +27,7 @@ let inLoadingONG = false
 
 
 
-// --> Functions <-- //
+// --> Functions -- //
 
 // Functions 1: Login ONG component //
 export default function LoginONGComponent({ currentModal, setCurrentModal }) {
@@ -113,6 +114,9 @@ function updateLoginButton() {
 
 function InputContainerComponent() {
 	const [hidePassword, setHidePassword] = useState(true);
+	const [forgotLoading, setForgotLoading] = useState(false);
+	const [forgotMessage, setForgotMessage] = useState("");
+	const [forgotMessageType, setForgotMessageType] = useState("success");
 
 	function onHideClick(event) {
 		const element = event.currentTarget;
@@ -136,6 +140,33 @@ function InputContainerComponent() {
 		updateLoginButton()
 	}
 
+	async function handleForgotPassword() {
+		const emailInputElement = document.getElementById("loginONG_email")
+		const email = emailInputElement.value
+
+		if (!email || email.trim() === "") {
+			setError(emailInputElement.parentElement, true)
+			setForgotMessage("Digite seu e-mail acima para recuperar a senha.")
+			setForgotMessageType("error")
+			return
+		}
+
+		setForgotLoading(true)
+		setForgotMessage("")
+
+		try {
+			await forgotPassword(email)
+			setForgotMessage("Link enviado! Verifique seu e-mail.")
+			setForgotMessageType("success")
+			setError(emailInputElement.parentElement, false)
+		} catch (err) {
+			setForgotMessage(err?.message || "Erro ao enviar. Tente novamente.")
+			setForgotMessageType("error")
+		} finally {
+			setForgotLoading(false)
+		}
+	}
+
 	return (
 		<div className={loginStyle.input_container}>
 			<div className={loginStyle.input_group}>
@@ -147,6 +178,34 @@ function InputContainerComponent() {
 				<label htmlFor="password">SENHA</label>
 				<img id="hide-password" src={hideIconImage} className={loginStyle.input_group_hideButton} onClick={onHideClick} />
 				<input id="loginONG_password" type={hidePassword ? "password" : "text"} onChange={onInputChange} />
+			</div>
+
+			<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", marginTop: "-5px" }}>
+				<button
+					type="button"
+					onClick={handleForgotPassword}
+					disabled={forgotLoading}
+					style={{
+						background: "none",
+						border: "none",
+						color: "#007DBC",
+						fontSize: "14px",
+						cursor: forgotLoading ? "default" : "pointer",
+						textDecoration: "underline",
+						padding: 0
+					}}
+				>
+					{forgotLoading ? "Enviando..." : "Esqueceu sua senha?"}
+				</button>
+				{forgotMessage && (
+					<span style={{
+						fontSize: "12px",
+						color: forgotMessageType === "error" ? "#E32424" : "#1a7f37",
+						marginTop: "4px"
+					}}>
+						{forgotMessage}
+					</span>
+				)}
 			</div>
 		</div>
 	);
@@ -210,7 +269,11 @@ function LoginButton({ setCurrentModal }) {
 			const SUCCESS_LOGIN_ONG = loginReponse?.role === "ONG_OWNER"
 
 			if (!SUCCESS_LOGIN_ONG) {
-				try { await logout() } catch { }
+				try {
+					await logout()
+				} catch (logoutError) {
+					console.warn("Erro ao deslogar:", logoutError)
+				}
 				throw new Error("Not an ONG account")
 			}
 
@@ -226,7 +289,8 @@ function LoginButton({ setCurrentModal }) {
 			setDashboardOngData(ongData)
 
 			setCurrentModal("ongDashboard")
-		} catch (e) {
+		} catch (error) {
+			console.error("Falha no login:", error.message)
 			setError(emailInputElement.parentElement, true)
 			setError(passwordInputElement.parentElement, true)
 		}

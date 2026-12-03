@@ -52,6 +52,23 @@ public class UserAccount {
 		return new UserAccount(email, passwordHash, UserRole.ADMIN, null);
 	}
 
+	
+	// ADD DE SET SENHA 
+	public void changePassword(String newPasswordHash) {
+		if (newPasswordHash == null || newPasswordHash.isBlank()) {
+			throw new IllegalArgumentException("Password hash is required");
+		}
+
+		this.passwordHash = newPasswordHash;
+	}
+
+	public void changeEmail(String newEmail) {
+  if (newEmail == null || newEmail.isBlank()) {
+    throw new IllegalArgumentException("Email is required");
+  }
+  this.email = newEmail.trim().toLowerCase(java.util.Locale.ROOT);
+}
+
 	public Long getId() {
 		return id;
 	}
